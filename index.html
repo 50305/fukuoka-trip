@@ -2,298 +2,543 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>벳푸·후쿠오카 4박 5일</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1279A6">
+<title>벳푸·후쿠오카 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
-    --steam: #edf2f2;
-    --ink: #14272e;
-    --muted: #586b72;
-    --rule: #cbd6d8;
-    --umi: #1787b5;
-    --chinoike: #b23a24;
-    --pine: #2f6b4f;
-    --plum: #8a3f6b;
-    --night: #2b3460;
-    --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    --serif: "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Batang", serif;
+    --bg: #f3f6f6; --panel: #e5ecec; --ink: #14272e; --sub: #566a71; --rule: #cdd8da;
+    --link: #0f5c8a; --ok: #1c7a4d; --todo: #b8301f; --opt: #856600;
+    --day: #1279A6;
+    --display: "Do Hyeon", "Pretendard", sans-serif;
+    --body: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1719; --panel: #19252a; --ink: #eef3f3; --sub: #a0b1b6; --rule: #2b393d;
+    --link: #8cc8ea; --ok: #6fd39b; --todo: #ff9186; --opt: #e3c257;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--steam);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-text-size-adjust: 100%;
-    word-break: keep-all;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 var(--body); word-break: keep-all;
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
   }
-  a { color: inherit; }
-  a:focus-visible, input:focus-visible { outline: 2px solid var(--umi); outline-offset: 3px; }
-  .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--link); }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
 
-  /* 머리 */
-  .top { padding-top: 3rem; padding-bottom: 2rem; }
-  .top h1 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(2.4rem, 11vw, 4rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin: 0;
-  }
-  .top .dates { margin: 1rem 0 0; font-size: 1.05rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* 머리 띠: 고른 날짜의 색으로 바뀐다 */
+  .top { background: var(--day); color: #fff; padding-top: env(safe-area-inset-top); transition: background-color .25s ease; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+  .top h1 { font: 400 24px/1 var(--display); margin: 0; }
+  .top .side-info { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+  .mode { background: none; border: 1.5px solid currentColor; border-radius: 8px; min-width: 52px; min-height: 32px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-  /* 일곱 지옥 */
-  .hells { margin: 2.25rem 0 0; display: grid; grid-template-columns: 5fr 2fr; gap: 0 1rem; }
-  .hells .group { min-width: 0; display: flex; flex-direction: column; }
-  .hells .dots { display: flex; flex: 1; }
-  .hells .dot { flex: 1 1 0; min-width: 0; padding: 0 0.2rem; text-align: center; font-size: 0.72rem; line-height: 1.3; color: var(--muted); }
-  .hells .dot i {
-    display: block; width: 100%; max-width: 3.25rem; aspect-ratio: 1; border-radius: 50%;
-    margin: 0 auto 0.4rem; background: var(--c);
-  }
-  .hells .dot.pale i { box-shadow: inset 0 0 0 1.5px var(--rule); }
-  .hells .when {
-    margin: 0.7rem 0 0; padding-top: 0.45rem; border-top: 1.5px solid var(--ink);
-    font-size: 0.82rem; font-weight: 600;
-  }
+  /* 메뉴: 폰에서는 아래 고정 */
+  .menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
+  .menu .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 4px; }
+  .menu button { border: 0; background: none; color: var(--sub); font-size: 13.5px; font-weight: 700; min-height: 56px; cursor: pointer; border-top: 3px solid transparent; margin-top: -1px; }
+  .menu button[aria-selected="true"] { color: var(--ink); border-top-color: var(--day); }
 
-  /* 날짜 이동 */
-  .days-nav {
-    position: sticky; top: 0; z-index: 5;
-    background: var(--steam);
-    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-  }
-  .days-nav ul { list-style: none; margin: 0 auto; padding: 0 0.5rem; max-width: 40rem; display: flex; }
-  .days-nav li { flex: 1 1 0; }
-  .days-nav a {
-    display: block; padding: 0.6rem 0 0.55rem; text-align: center; text-decoration: none;
-    font-variant-numeric: tabular-nums; border-bottom: 3px solid var(--c);
-  }
-  .days-nav b { display: block; font-size: 1.15rem; line-height: 1.2; }
-  .days-nav span { font-size: 0.78rem; color: var(--muted); }
+  .view[hidden] { display: none; }
 
-  /* 항공·숙소 */
-  .basics { padding: 2rem 0 0.5rem; }
-  h2 { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; margin: 0 0 0.75rem; }
-  .facts { margin: 0 0 1.5rem; }
-  .facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
-  .facts div:last-child { border-bottom: 1px solid var(--rule); }
-  .facts dt { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-  .facts dd { margin: 0; }
-  .facts small, .stop small { display: block; color: var(--muted); font-size: 0.88rem; }
+  /* 다음 일정 */
+  .next { padding: 20px 0 18px; border-bottom: 1px solid var(--rule); }
+  .next .kicker { font-size: 13px; font-weight: 700; color: var(--day); }
+  :root[data-theme="dark"] .next .kicker, :root[data-theme="dark"] .dayhead h2 em { color: color-mix(in srgb, var(--day) 55%, #fff); }
+  .next h2 { font: 400 clamp(30px, 8.4vw, 42px)/1.12 var(--display); margin: 6px 0; }
+  .next .when { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .next p { margin: 6px 0 0; color: var(--sub); font-size: 14.5px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--link); color: var(--bg); font-weight: 700; font-size: 14.5px; text-decoration: none; }
+  .btn.ghost { background: none; color: var(--link); border: 1.5px solid var(--link); }
+
+  /* 날짜 고르기 */
+  .picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 14px 0; }
+  .pick { border: 0; background: var(--panel); border-radius: 8px; padding: 8px 2px 9px; cursor: pointer; text-align: center; line-height: 1.25; border-bottom: 4px solid var(--c); }
+  .pick b { display: block; font: 400 19px/1.1 var(--display); }
+  .pick i { display: block; font-style: normal; font-size: 11px; font-weight: 600; color: var(--sub); }
+  .pick span { display: block; min-height: 1.3em; font-size: 11.5px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .pick[aria-pressed="true"] { background: var(--c); color: #fff; }
+  .pick[aria-pressed="true"] i { color: #fff; }
+  .pick.is-today b::after { content: " ●"; font-size: 9px; vertical-align: middle; }
 
   /* 하루 */
-  .day { padding: 2.25rem 0 0.5rem; }
-  .day header { border-top: 3px solid var(--c); padding-top: 0.8rem; margin-bottom: 1.1rem; }
-  .day header p { margin: 0; color: var(--c); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .day h2 { margin: 0.15rem 0 0; font-size: 1.5rem; }
-  .stops { list-style: none; margin: 0; padding: 0; }
-  .stop { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0 0.9rem; }
-  .stop time, .stop .slot {
-    padding-top: 0.05rem; text-align: right; font-weight: 600; font-size: 0.95rem;
-    font-variant-numeric: tabular-nums; color: var(--ink);
-  }
-  .stop .slot { font-weight: 500; color: var(--muted); }
-  .stop .body { position: relative; padding: 0 0 1.35rem 1.1rem; border-left: 1.5px solid var(--rule); }
-  .stop:last-child .body { padding-bottom: 0.25rem; border-left-color: transparent; }
-  .stop .body::before {
-    content: ""; position: absolute; left: -0.36rem; top: 0.45rem;
-    width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c);
-  }
-  .stop strong { display: block; font-size: 1.02rem; line-height: 1.45; }
-  .stop small { margin-top: 0.15rem; }
-  .map { display: inline-block; margin-top: 0.3rem; font-size: 0.88rem; font-weight: 600; color: var(--c); text-underline-offset: 3px; }
-  .open { color: var(--muted); }
+  .dayhead { padding: 6px 0 14px; }
+  .dayhead h2 { font: 400 26px/1.2 var(--display); margin: 0; }
+  .dayhead h2 em { font-style: normal; color: var(--day); }
+  .sky { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; font-size: 14.5px; }
+  .sky .icon { font-size: 26px; line-height: 1; }
+  .sky b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .sky .wet { color: var(--todo); font-weight: 700; }
+  .wear { margin: 6px 0 0; font-size: 14px; color: var(--sub); }
+  .wear small { display: block; font-size: 11.5px; margin-top: 2px; }
 
-  /* 메모·할 일 */
-  .notes { padding: 2.5rem 0 0; }
-  .notes ul { margin: 0 0 2rem; padding-left: 1.1rem; }
-  .notes li { margin-bottom: 0.35rem; }
-  .notes .todo { list-style: none; margin: 0 0 2rem; padding: 0; }
-  .todo li { border-top: 1px solid var(--rule); }
-  .todo li:last-child { border-bottom: 1px solid var(--rule); }
-  .todo label { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 0; cursor: pointer; }
-  .todo input { width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--pine); flex: none; }
-  .todo input:checked + span { color: var(--muted); text-decoration: line-through; }
-  footer { padding: 0.5rem 0 3rem; color: var(--muted); font-size: 0.85rem; }
+  /* 노선도처럼 이어지는 시간표 */
+  .route { list-style: none; margin: 0; padding: 6px 0 0; }
+  .route li { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 0 36px; padding-bottom: 22px; }
+  .route li::before { content: ""; position: absolute; left: 67px; top: 0; bottom: 0; width: 6px; background: var(--day); }
+  .route li:first-child::before { top: 10px; border-radius: 3px 3px 0 0; }
+  .route li:last-child::before { bottom: calc(100% - 16px); border-radius: 0 0 3px 3px; }
+  .route li::after { content: ""; position: absolute; left: 62px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 4px solid var(--day); }
+  .route li.is-next::after { background: var(--day); box-shadow: 0 0 0 4px color-mix(in srgb, var(--day) 28%, transparent); }
+  .route li.is-past { opacity: .5; }
+  .route .time { font-weight: 800; font-size: 15.5px; text-align: right; padding-top: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .route h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
+  .route p { margin: 3px 0 0; font-size: 14px; color: var(--sub); }
+  .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; }
+  .marks a { font-size: 14px; font-weight: 600; padding: 6px 0; text-underline-offset: 3px; }
+  .state { font-size: 12.5px; font-weight: 800; }
+  .state::before { content: "■ "; font-size: 9px; vertical-align: 1px; }
+  .state.ok { color: var(--ok); } .state.todo { color: var(--todo); } .state.opt { color: var(--opt); }
+  .sleep { display: grid; grid-template-columns: 58px 1fr; gap: 0 36px; font-size: 14px; padding: 4px 0 8px; }
+  .sleep b { text-align: right; font-weight: 800; color: var(--sub); }
+  .more { margin: 8px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .more + .more { border-top: 0; margin-top: 0; }
+  .more summary { cursor: pointer; font-weight: 700; padding: 14px 0; color: var(--link); min-height: 44px; }
+  .more dl { margin: 0 0 14px; }
+  .more dt { font-weight: 700; margin-top: 10px; }
+  .more dd { margin: 2px 0 0; color: var(--sub); }
 
-  @media (min-width: 34rem) {
-    .hells .dot { font-size: 0.8rem; }
-    .stop { grid-template-columns: 4.2rem 1fr; }
+  /* 목록 화면 */
+  .vtitle { font: 400 26px/1.2 var(--display); margin: 22px 0 4px; }
+  .lead { color: var(--sub); font-size: 14px; margin: 0 0 6px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list > li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .list .head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .list h3 { margin: 4px 0 2px; font-size: 17px; }
+  .list p { margin: 0; font-size: 14px; color: var(--sub); }
+  .list .btn { margin-top: 10px; }
+  .facts { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14.5px; }
+  .facts dt { color: var(--sub); }
+  .facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ticks label { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; min-height: 44px; }
+  .ticks input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--link); flex: none; }
+  .ticks b { display: block; font-size: 16px; }
+  .ticks span { display: block; font-size: 13.5px; color: var(--sub); }
+  .ticks input:checked ~ div b { text-decoration: line-through; color: var(--sub); }
+  footer { color: var(--sub); font-size: 12px; padding: 24px 0 8px; }
+
+  @media (min-width: 900px) {
+    body { padding-bottom: 40px; }
+    .menu { position: static; border-top: 0; border-bottom: 1px solid var(--rule); }
+    .menu .wrap { display: flex; gap: 4px; padding: 0 18px; }
+    .menu button { padding: 0 18px; min-height: 48px; font-size: 15px; border-top: 0; border-bottom: 3px solid transparent; margin: 0 0 -1px; }
+    .menu button[aria-selected="true"] { border-bottom-color: var(--day); }
+    #plan:not([hidden]) { display: grid; grid-template-columns: 350px 1fr; gap: 0 56px; align-items: start; }
+    .aside { position: sticky; top: 0; padding-top: 8px; }
+    .next { border-bottom: 0; }
+    .picker { grid-template-columns: 1fr; }
+    .pick { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; text-align: left; padding: 10px 14px; border-bottom: 0; box-shadow: inset 6px 0 0 var(--c); }
+    .pick b { padding-left: 6px; }
+    .pick span { margin: 0; }
+    .daybox { padding-top: 22px; }
+    .list { max-width: 720px; }
   }
+  @media (prefers-reduced-motion: reduce) { .top { transition: none; } }
 </style>
 </head>
 <body>
 
-<div class="wrap top">
-  <h1>벳푸에서<br>후쿠오카까지</h1>
-  <p class="dates">2026년 12월 23일 수요일 ~ 27일 일요일, 4박 5일</p>
+<header class="top"><div class="wrap">
+  <h1>벳푸·후쿠오카 4박 5일</h1>
+  <div class="side-info"><span id="dday"></span><button class="mode" id="mode" type="button" aria-label="밝기 전환">어둡게</button></div>
+</div></header>
 
-  <div class="hells" aria-label="벳푸 지옥순례 일곱 곳">
-    <div class="group">
-      <div class="dots">
-        <div class="dot" style="--c:#1787b5"><i></i>우미</div>
-        <div class="dot" style="--c:#98a2a2"><i></i>오니이시<wbr>보즈</div>
-        <div class="dot" style="--c:#d0672f"><i></i>가마도</div>
-        <div class="dot" style="--c:#4e8f6a"><i></i>오니야마</div>
-        <div class="dot pale" style="--c:#cfe3e5"><i></i>시라이케</div>
-      </div>
-      <p class="when">23일 오후, 간나와 5곳</p>
-    </div>
-    <div class="group">
-      <div class="dots">
-        <div class="dot" style="--c:#b23a24"><i></i>지노이케</div>
-        <div class="dot pale" style="--c:#f6f8f8"><i></i>다쓰마키</div>
-      </div>
-      <p class="when">24일 오전</p>
-    </div>
-  </div>
-</div>
-
-<nav class="days-nav" aria-label="날짜별 일정">
-  <ul>
-    <li><a href="#d23" style="--c:var(--umi)"><b>23</b><span>수</span></a></li>
-    <li><a href="#d24" style="--c:var(--chinoike)"><b>24</b><span>목</span></a></li>
-    <li><a href="#d25" style="--c:var(--pine)"><b>25</b><span>금</span></a></li>
-    <li><a href="#d26" style="--c:var(--plum)"><b>26</b><span>토</span></a></li>
-    <li><a href="#d27" style="--c:var(--night)"><b>27</b><span>일</span></a></li>
-  </ul>
-</nav>
+<nav class="menu" aria-label="메뉴"><div class="wrap" role="tablist">
+  <button role="tab" type="button" data-view="plan" aria-selected="true">일정</button>
+  <button role="tab" type="button" data-view="book" aria-selected="false">예약·링크</button>
+  <button role="tab" type="button" data-view="todo" aria-selected="false">체크리스트</button>
+  <button role="tab" type="button" data-view="info" aria-selected="false">항공·숙소</button>
+</div></nav>
 
 <main class="wrap">
-
-  <section class="basics">
-    <h2>항공</h2>
-    <dl class="facts">
-      <div><dt>12/23 수</dt><dd>에어서울, 인천 07:25 → 후쿠오카 08:55</dd></div>
-      <div><dt>12/27 일</dt><dd>이스타항공, 후쿠오카 20:35 → 인천 22:00</dd></div>
-    </dl>
-    <h2>숙소</h2>
-    <dl class="facts">
-      <div><dt>12/23, 1박</dt><dd>온야도 노노 벳푸<small>벳푸역 바로 앞. 체크인 15시부터</small>
-        <a class="map" style="--c:var(--umi)" href="https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Beppu&query_place_id=ChIJBQEhjoqnRjURLL7t1YFt-kY" target="_blank" rel="noopener">구글지도</a></dd></div>
-      <div><dt>12/24~27, 3박</dt><dd>그랜드 하얏트 후쿠오카<small>캐널시티 하카타와 연결</small>
-        <a class="map" style="--c:var(--pine)" href="https://www.google.com/maps/search/?api=1&query=Grand+Hyatt+Fukuoka&query_place_id=ChIJ6WkfjZWRQTURwRQoB0njLT8" target="_blank" rel="noopener">구글지도</a></dd></div>
-    </dl>
+  <section class="view" id="plan">
+    <div class="aside">
+      <div class="next" id="next"></div>
+      <div class="picker" id="picker" role="group" aria-label="날짜 선택"></div>
+    </div>
+    <div class="daybox" id="daybox"></div>
   </section>
-
-  <section class="day" id="d23" style="--c:var(--umi)">
-    <header><p>12월 23일 수요일</p><h2>벳푸 도착, 간나와 지옥 5곳</h2></header>
-    <ol class="stops">
-      <li class="stop"><time>08:55</time><div class="body"><strong>후쿠오카공항 도착</strong><small>입국 후 버스를 기다리는 동안 공항에서 점심 해결</small></div></li>
-      <li class="stop"><time>11:12</time><div class="body"><strong>고속버스로 벳푸 직행</strong><small>국제선 터미널 출발, 예약제. 시각은 예약할 때 다시 확인. 예약 후에도 웹에서 시간 변경과 취소 가능(운임 플랜에 따라 불가)</small>
-        <a class="map" href="https://www.highwaybus.com/gp/index" target="_blank" rel="noopener">버스 예약, 하이웨이버스닷컴</a></div></li>
-      <li class="stop"><time>13:15</time><div class="body"><strong>벳푸 기타하마 도착, 호텔에 짐 맡기기</strong><small>체크인 전이라 짐만 맡기고 바로 간나와로</small></div></li>
-      <li class="stop"><time>14:15</time><div class="body"><strong>우미지옥부터 5곳 돌기</strong><small>공통관람권을 여기서 구입. 우미 → 오니이시보즈 → 가마도 → 오니야마 → 시라이케 순으로 내리막 도보. 17시 폐장</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Umi+Jigoku&query_place_id=ChIJq4-fiLynRjURj0PbI_2JcAw" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>17:15</time><div class="body"><strong>트라이얼 벳푸점에서 장보기</strong><small>24시간 영업 대형 할인마트. 지옥에서 택시로 이동하고, 장 본 뒤 택시로 호텔까지. 현금만 받는다는 후기가 있어 현금 준비</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=SuperCenter+TRIAL+Beppu&query_place_id=ChIJdaObu0qmRjURvDotHG5UUxY" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>18:30</time><div class="body"><strong>저녁, 마야카시야 도리텐</strong><small>호텔 체크인 후 바로 앞 식당으로. 저녁 영업이 18~20시로 짧으니 늦지 않게</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Mayakashiya+Beppu&query_place_id=ChIJ89vq9-emRjUROVLIQIsA7IM" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><span class="slot">밤</span><div class="body"><strong>호텔 온천</strong><small>13층 대욕장, 야식 요나키소바</small></div></li>
-    </ol>
+  <section class="view" id="book" hidden>
+    <h2 class="vtitle">예약·링크</h2>
+    <p class="lead">날짜순입니다. 빨간 표시가 아직 해야 하는 일입니다.</p>
+    <ul class="list" id="bookings"></ul>
   </section>
-
-  <section class="day" id="d24" style="--c:var(--chinoike)">
-    <header><p>12월 24일 목요일</p><h2>남은 지옥 2곳, 후쿠오카로 이동</h2></header>
-    <ol class="stops">
-      <li class="stop"><time>07:30</time><div class="body"><strong>체크아웃, 짐은 호텔에</strong></div></li>
-      <li class="stop"><time>08:00</time><div class="body"><strong>지노이케지옥, 다쓰마키지옥</strong><small>두 곳이 붙어 있음. 다쓰마키는 입구에서 다음 분출 시각부터 물어보고 순서 정하기</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Chinoike+Jigoku&query_place_id=ChIJJYAEBIOnRjUR9AeooEwd1ck" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>10:00</time><div class="body"><strong>브런치, 지옥찜 공방 간나와</strong><small>온천 증기로 직접 쪄 먹는 곳. 오픈 직후가 대기가 가장 짧음</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Jigokumushikobo+Kannawa&query_place_id=ChIJD-MRi6GnRjURhoBsDb8vCX0" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><span class="slot">12시대</span><div class="body"><strong>특급 소닉으로 하카타역까지</strong><small>벳푸역에서 약 2시간. 출발 시각은 아직 미확정</small></div></li>
-      <li class="stop"><time>15:00</time><div class="body"><strong>그랜드 하얏트 후쿠오카 체크인</strong><small>하카타역에서 택시 또는 도보 10분</small></div></li>
-      <li class="stop"><time>18:00</time><div class="body"><strong>저녁, 하카타 미즈타키 도리덴</strong><small>크리스마스이브라 예약 필수</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Hakata+Mizutaki+Toriden&query_place_id=ChIJs0-UX-uRQTURkYi-DvhX3S0" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>20:30</time><div class="body"><strong>바 히구치</strong><small>나카스의 위스키 바. 일요일 휴무</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bar+Higuchi+Nakasu&query_place_id=ChIJFxhIkpSRQTURE4QewVWXMHU" target="_blank" rel="noopener">구글지도</a></div></li>
-    </ol>
+  <section class="view" id="todo" hidden>
+    <h2 class="vtitle">체크리스트</h2>
+    <p class="lead">체크 상태는 이 기기에만 저장됩니다.</p>
+    <ul class="list ticks" id="ticks"></ul>
   </section>
-
-  <section class="day" id="d25" style="--c:var(--pine)">
-    <header><p>12월 25일 금요일</p><h2>덴진·다이묘 쇼핑, 크리스마스 마켓</h2></header>
-    <ol class="stops">
-      <li class="stop"><time>11:00</time><div class="body"><strong>세리아 미나 텐진점, 로프트</strong><small>미나 텐진 6층 세리아. 같은 건물 로프트에도 네일 용품 코너(층은 현지 확인)</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Seria+Mina+Tenjin&query_place_id=ChIJhfoNxMGRQTURaouv8_BeeHA" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>11:50</time><div class="body"><strong>다이소 이온 쇼퍼즈 후쿠오카점</strong><small>미나 텐진 바로 옆 건물 4층의 대형 매장</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=DAISO+Aeon+Shoppers+Fukuoka&query_place_id=ChIJK6HbzY2RQTURGdvBUWf-AZU" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>13:30</time><div class="body"><strong>캔두 신텐초점</strong><small>신텐초 상점가 건물 지하. 점심은 이 근처에서</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Can+Do+Shintencho+Tenjin&query_place_id=ChIJBzXKp4-RQTURnR5lIO4D-90" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>14:00</time><div class="body"><strong>BEAMS 후쿠오카</strong><small>파르코 신관. 캔두에서 바로 근처</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=BEAMS+FUKUOKA&query_place_id=ChIJDd5qVI6RQTUReWIfozLKmXA" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>14:40</time><div class="body"><strong>TAT 후쿠오카점, 네일 용품</strong><small>코스모 텐진 빌딩 5층, 10~19시. 일반인도 구매 가능, 첫 방문 때 회원 등록 필요</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Nail+Shop+TAT+Fukuoka&query_place_id=ChIJJTSJpIWRQTURtRlYAcTh2Dg" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>15:20</time><div class="body"><strong>네일 스마일 다이묘점, 다이묘 편집샵</strong><small>젤과 파츠 위주의 네일 용품점, 10~19시. TAT에서 도보 2~3분. 이어서 다이묘 골목 편집샵</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=nail+smile+Fukuoka+Daimyo&query_place_id=ChIJ3_3T8oORQTURBriC45P1nlI" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><span class="slot">저녁</span><div class="body"><strong>크리스마스 마켓</strong><small>하카타역 앞은 12/25까지, 덴진 시청 광장은 12/26까지</small></div></li>
-      <li class="stop"><span class="slot">저녁</span><div class="body"><strong class="open">저녁 식당 미정</strong></div></li>
-    </ol>
+  <section class="view" id="info" hidden>
+    <h2 class="vtitle">항공·숙소</h2>
+    <p class="lead">시간은 현지 시각 기준입니다.</p>
+    <ul class="list" id="infos"></ul>
   </section>
-
-  <section class="day" id="d26" style="--c:var(--plum)">
-    <header><p>12월 26일 토요일</p><h2>다자이후 반나절, 오후 자유</h2></header>
-    <ol class="stops">
-      <li class="stop"><time>09:00</time><div class="body"><strong>다자이후 텐만구</strong><small>토요일이라 10시 전에 도착. 참배길에서 우메가에모치</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Dazaifu+Tenmangu&query_place_id=ChIJzfvrKp-bQTURl65fp6vRJLg" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><span class="slot">오후</span><div class="body"><strong class="open">자유 일정</strong></div></li>
-    </ol>
-  </section>
-
-  <section class="day" id="d27" style="--c:var(--night)">
-    <header><p>12월 27일 일요일</p><h2>하카타역 쇼핑, 귀국</h2></header>
-    <ol class="stops">
-      <li class="stop"><span class="slot">오전</span><div class="body"><strong>체크아웃, 짐은 호텔에</strong></div></li>
-      <li class="stop"><time>13:00</time><div class="body"><strong>아뮤플라자 하카타</strong><small>기념품과 마지막 쇼핑</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=BEAMS+Hakata+Amu+Plaza&query_place_id=ChIJ04qQ8ceRQTUROg-eb53GGrA" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>15:00</time><div class="body"><strong>다이소 하카타 버스터미널점</strong><small>5층 대형 매장, 9~21시. 못 산 것 마무리</small>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=DAISO+Hakata+Bus+Terminal&query_place_id=ChIJpT07zMeRQTUR-qvo2M2BMO8" target="_blank" rel="noopener">구글지도</a></div></li>
-      <li class="stop"><time>18:15</time><div class="body"><strong>후쿠오카공항 국제선 도착</strong><small>택시 또는 하카타 버스터미널 직행버스</small></div></li>
-      <li class="stop"><time>20:35</time><div class="body"><strong>이스타항공 출발, 22:00 인천 도착</strong></div></li>
-    </ol>
-  </section>
-
-  <section class="notes">
-    <h2>지옥순례 메모</h2>
-    <ul>
-      <li>일곱 곳 모두 8시~17시, 연중무휴</li>
-      <li>공통관람권 2,400엔. 구입일과 다음 날까지 이틀간 유효해서 한 장으로 이틀에 나눠 볼 수 있음</li>
-      <li>공식 사이트 할인권을 폰 화면으로 보여주면 2,200엔, 현금 결제만 가능</li>
-      <li>다쓰마키 간헐천은 올해 분출 간격이 불안정하다는 공지가 있었음</li>
-    </ul>
-
-    <h2>예약하고 확인할 것</h2>
-    <ul class="todo">
-      <li><label><input type="checkbox" data-k="bus"><span>12/23 공항 → 벳푸 고속버스 예약, 시각 확인</span></label></li>
-      <li><label><input type="checkbox" data-k="toriden"><span>12/24 저녁 도리덴 예약</span></label></li>
-      <li><label><input type="checkbox" data-k="sonic"><span>12/24 특급 소닉 출발 시각 확인</span></label></li>
-      <li><label><input type="checkbox" data-k="dinner25"><span>12/25 저녁 식당 정하기</span></label></li>
-    </ul>
-  </section>
-
-  <footer>2026년 12월 15일 기준 초안. 버스와 열차 시각, 식당 영업시간은 출발 전에 다시 확인.</footer>
+  <footer>2026.12.23 (수) ~ 12.27 (일). 요금과 운영 시간은 방문 전에 다시 확인. 2026-12-15 기준 초안.</footer>
 </main>
 
 <script>
-  // 체크 표시는 이 기기의 브라우저에만 저장된다.
-  (function () {
-    var boxes = document.querySelectorAll('.todo input');
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem('trip-todo') || '{}') || {}; } catch (e) { saved = {}; }
-    boxes.forEach(function (box) {
-      box.checked = !!saved[box.dataset.k];
-      box.addEventListener('change', function () {
-        saved[box.dataset.k] = box.checked;
-        try { localStorage.setItem('trip-todo', JSON.stringify(saved)); } catch (e) {}
-      });
+(function () {
+  "use strict";
+
+  /* ---------- 데이터 ---------- */
+  var place = function (q, id) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) + (id ? "&query_place_id=" + id : "");
+  };
+  var URLS = {
+    vjw: "https://services.digital.go.jp/visit-japan-web/",
+    bus: "https://www.highwaybus.com/gp/index",
+    jigoku: "https://www.beppu-jigoku.com/",
+    sonic: "https://www.google.com/maps/dir/?api=1&origin=Beppu+Station&destination=Hakata+Station&travelmode=transit",
+    airport: "https://www.google.com/maps/dir/?api=1&origin=Grand+Hyatt+Fukuoka&destination=Fukuoka+Airport+International+Terminal&travelmode=transit"
+  };
+  var P = {
+    nono: place("Onyado Nono Beppu", "ChIJBQEhjoqnRjURLL7t1YFt-kY"),
+    hyatt: place("Grand Hyatt Fukuoka", "ChIJ6WkfjZWRQTURwRQoB0njLT8"),
+    umi: place("Umi Jigoku", "ChIJq4-fiLynRjURj0PbI_2JcAw"),
+    trial: place("SuperCenter TRIAL Beppu", "ChIJdaObu0qmRjURvDotHG5UUxY"),
+    mayakashiya: place("Mayakashiya Beppu", "ChIJ89vq9-emRjUROVLIQIsA7IM"),
+    chinoike: place("Chinoike Jigoku", "ChIJJYAEBIOnRjUR9AeooEwd1ck"),
+    mushi: place("Jigokumushikobo Kannawa", "ChIJD-MRi6GnRjURhoBsDb8vCX0"),
+    toriden: place("Hakata Mizutaki Toriden", "ChIJs0-UX-uRQTURkYi-DvhX3S0"),
+    higuchi: place("Bar Higuchi Nakasu", "ChIJFxhIkpSRQTURE4QewVWXMHU"),
+    seria: place("Seria Mina Tenjin", "ChIJhfoNxMGRQTURaouv8_BeeHA"),
+    daisoAeon: place("DAISO Aeon Shoppers Fukuoka", "ChIJK6HbzY2RQTURGdvBUWf-AZU"),
+    cando: place("Can Do Shintencho Tenjin", "ChIJBzXKp4-RQTURnR5lIO4D-90"),
+    beams: place("BEAMS FUKUOKA", "ChIJDd5qVI6RQTUReWIfozLKmXA"),
+    tat: place("Nail Shop TAT Fukuoka", "ChIJJTSJpIWRQTURtRlYAcTh2Dg"),
+    nailsmile: place("nail smile Fukuoka Daimyo", "ChIJ3_3T8oORQTURBriC45P1nlI"),
+    ainz: place("AINZ TULPE Tenjin Nishidori", "ChIJKQa8p06RQTURybyWt1RbbqQ"),
+    dazaifu: place("Dazaifu Tenmangu", "ChIJzfvrKp-bQTURl65fp6vRJLg"),
+    amu: place("BEAMS Hakata Amu Plaza", "ChIJ04qQ8ceRQTUROg-eb53GGrA"),
+    daisoBus: place("DAISO Hakata Bus Terminal", "ChIJpT07zMeRQTUR-qvo2M2BMO8")
+  };
+  var NONO = "온야도 노노 벳푸", HYATT = "그랜드 하얏트 후쿠오카";
+
+  /* t: 시각, h: 제목, p: 설명, s: [상태, 문구], links: [[이름, 주소]] */
+  var DAYS = [
+    { date: "2026-12-23", dow: "수", area: "벳푸 도착, 간나와 지옥 5곳", city: "beppu", color: "#1279A6", stay: NONO,
+      extra: [{ title: "지옥순례 메모", rows: [
+        ["운영", "일곱 곳 모두 8시~17시, 연중무휴."],
+        ["공통관람권", "2,400엔. 구입일과 다음 날까지 이틀간 유효해서 한 장으로 이틀에 나눠 볼 수 있습니다."],
+        ["할인", "공식 사이트 할인권을 폰 화면으로 보여주면 2,200엔. 현금 결제만 가능."],
+        ["도는 순서", "오늘은 걸어서 도는 간나와 5곳, 내일 아침에 떨어져 있는 지노이케와 다쓰마키."]
+      ] }],
+      items: [
+        { t: "07:25", h: "인천 출발 (에어서울)", p: "08:55 후쿠오카공항 도착" },
+        { t: "09:00", h: "입국 심사, 공항에서 점심", p: "Visit Japan Web QR을 미리 캡처해 두기. 버스를 기다리는 동안 공항에서 점심 해결", links: [["Visit Japan Web", URLS.vjw]] },
+        { t: "11:12", h: "고속버스로 벳푸 직행", p: "국제선 터미널 출발, 예약제. 시각은 예약할 때 다시 확인. 예약 후에도 웹에서 시간 변경과 취소 가능(운임 플랜에 따라 불가)", s: ["todo", "예약 필요"], links: [["버스 예약", URLS.bus]] },
+        { t: "13:15", h: "벳푸 기타하마 도착, 호텔에 짐 맡기기", p: "체크인 전이라 짐만 맡기고 바로 간나와로", links: [["호텔 지도", P.nono]] },
+        { t: "14:15", h: "우미지옥부터 5곳 돌기", p: "공통관람권을 여기서 구입. 우미 → 오니이시보즈 → 가마도 → 오니야마 → 시라이케 순으로 내리막 도보. 17시 폐장", s: ["ok", "예약 불필요"], links: [["지도", P.umi], ["공식", URLS.jigoku]] },
+        { t: "17:15", h: "트라이얼 벳푸점에서 장보기", p: "24시간 영업 대형 할인마트. 지옥에서 택시로 이동하고, 장 본 뒤 택시로 호텔까지. 현금만 받는다는 후기가 있어 현금 준비. 빠듯하면 저녁 식사 뒤로", links: [["지도", P.trial]] },
+        { t: "18:30", h: "저녁, 마야카시야 도리텐", p: "호텔 체크인 후 바로 앞 식당으로. 저녁 영업이 18~20시로 짧으니 늦지 않게", links: [["지도", P.mayakashiya]] },
+        { t: "밤", h: "호텔 온천", p: "13층 대욕장, 야식 요나키소바" }
+      ] },
+    { date: "2026-12-24", dow: "목", area: "남은 지옥 2곳, 후쿠오카로 이동", city: "fukuoka", color: "#B23A24", stay: HYATT,
+      items: [
+        { t: "07:30", h: "체크아웃, 짐은 호텔에", p: "지옥 두 곳을 다녀와서 짐을 찾습니다" },
+        { t: "08:00", h: "지노이케지옥, 다쓰마키지옥", p: "두 곳이 붙어 있음. 다쓰마키 간헐천은 올해 분출 간격이 불안정하다는 공지가 있어, 입구에서 다음 분출 시각부터 물어보고 순서 정하기", links: [["지도", P.chinoike]] },
+        { t: "10:00", h: "브런치, 지옥찜 공방 간나와", p: "온천 증기로 직접 쪄 먹는 곳. 오픈 직후가 대기가 가장 짧음", links: [["지도", P.mushi]] },
+        { t: "12시대", h: "특급 소닉으로 하카타역까지", p: "벳푸역에서 약 2시간. 출발 시각은 아직 미확정", s: ["todo", "시각 확인"], links: [["경로", URLS.sonic]] },
+        { t: "15:00", h: "그랜드 하얏트 후쿠오카 체크인", p: "하카타역에서 택시 또는 도보 10분. 캐널시티 하카타와 연결", links: [["지도", P.hyatt]] },
+        { t: "18:00", h: "저녁, 하카타 미즈타키 도리덴", p: "크리스마스이브라 예약 필수", s: ["todo", "예약 필요"], links: [["지도", P.toriden]] },
+        { t: "20:30", h: "바 히구치", p: "나카스의 위스키 바. 일요일 휴무", s: ["opt", "선택"], links: [["지도", P.higuchi]] }
+      ] },
+    { date: "2026-12-25", dow: "금", area: "덴진·다이묘 쇼핑, 크리스마스 마켓", city: "fukuoka", color: "#2F7A57", stay: HYATT,
+      extra: [{ title: "네일 용품을 살 수 있는 다른 곳", rows: [
+        ["로프트 덴진", "세리아와 같은 미나 텐진 건물로 알고 있지만 층과 입점 여부는 현지에서 확인."],
+        ["아인즈&토르페 덴진 니시도리점", "화장품 전문 드럭스토어, 10~22시. 일반 매니큐어와 케어 용품 위주.", P.ainz],
+        ["다이소 하카타 버스터미널점", "12/27 오후에 들르는 대형 매장. 이날 못 산 것은 그때.", P.daisoBus]
+      ] }],
+      items: [
+        { t: "11:00", h: "세리아 미나 텐진점, 로프트", p: "미나 텐진 6층 세리아. 같은 건물 로프트에도 네일 용품 코너(층은 현지 확인)", links: [["지도", P.seria]] },
+        { t: "11:50", h: "다이소 이온 쇼퍼즈 후쿠오카점", p: "미나 텐진 바로 옆 건물 4층의 대형 매장", links: [["지도", P.daisoAeon]] },
+        { t: "13:30", h: "캔두 신텐초점", p: "신텐초 상점가 건물 지하. 점심은 이 근처에서", links: [["지도", P.cando]] },
+        { t: "14:00", h: "BEAMS 후쿠오카", p: "파르코 신관. 캔두에서 바로 근처", links: [["지도", P.beams]] },
+        { t: "14:40", h: "TAT 후쿠오카점, 네일 용품", p: "코스모 텐진 빌딩 5층, 10~19시. 일반인도 구매 가능, 첫 방문 때 회원 등록 필요", s: ["opt", "당일 등록"], links: [["지도", P.tat]] },
+        { t: "15:20", h: "네일 스마일 다이묘점, 다이묘 편집샵", p: "젤과 파츠 위주의 네일 용품점, 10~19시. TAT에서 도보 2~3분. 이어서 다이묘 골목 편집샵", links: [["지도", P.nailsmile]] },
+        { t: "저녁", h: "크리스마스 마켓", p: "하카타역 앞은 12/25까지, 덴진 시청 광장은 12/26까지" },
+        { t: "저녁", h: "저녁 식당", p: "아직 정하지 않음", s: ["todo", "미정"] }
+      ] },
+    { date: "2026-12-26", dow: "토", area: "다자이후 반나절, 오후 자유", city: "fukuoka", color: "#93407A", stay: HYATT,
+      items: [
+        { t: "09:00", h: "다자이후 텐만구", p: "토요일이라 10시 전에 도착. 참배길에서 우메가에모치", links: [["지도", P.dazaifu]] },
+        { t: "오후", h: "자유 일정", p: "아직 정하지 않음", s: ["opt", "미정"] }
+      ] },
+    { date: "2026-12-27", dow: "일", area: "하카타역 쇼핑, 귀국", city: "fukuoka", color: "#3F4FA3", stay: null,
+      items: [
+        { t: "오전", h: "체크아웃, 짐은 호텔에", p: "체크아웃 시각은 호텔에서 확인" },
+        { t: "13:00", h: "아뮤플라자 하카타", p: "기념품과 마지막 쇼핑", links: [["지도", P.amu]] },
+        { t: "15:00", h: "다이소 하카타 버스터미널점", p: "5층 대형 매장, 9~21시. 못 산 것 마무리", links: [["지도", P.daisoBus]] },
+        { t: "18:15", h: "후쿠오카공항 국제선 도착", p: "호텔에서 짐을 찾아 택시 또는 하카타 버스터미널 직행버스", links: [["경로", URLS.airport]] },
+        { t: "20:35", h: "후쿠오카 출발 (이스타항공)", p: "22:00 인천 도착" }
+      ] }
+  ];
+
+  var BOOKINGS = [
+    { when: "출발 전", h: "Visit Japan Web", p: "입국 심사와 세관 신고 등록. 입국 때 QR 화면을 바로 열 수 있게 캡처해 두기", s: ["todo", "등록 확인"], a: ["공식 사이트", URLS.vjw] },
+    { when: "12/23 11:12", h: "고속버스 (후쿠오카공항 → 벳푸)", p: "도요노쿠니호, 전석 지정 예약제. 편도 3,250엔. 웹에서 예약 변경과 취소 가능(운임 플랜에 따라 불가)", s: ["todo", "예약 필요"], a: ["하이웨이버스닷컴", URLS.bus] },
+    { when: "12/23 ~ 12/24", h: "지옥순례 공통관람권", p: "현장 구입 2,400엔, 이틀 유효. 공식 할인권 화면을 보여주면 2,200엔(현금)", s: ["ok", "예약 불필요"], a: ["공식 사이트", URLS.jigoku] },
+    { when: "12/24 12시대", h: "특급 소닉 (벳푸 → 하카타)", p: "약 2시간, 자유석 6,380엔. 출발 시각을 정해야 합니다", s: ["todo", "시각 확인"], a: ["경로 보기", URLS.sonic] },
+    { when: "12/24 18:00", h: "하카타 미즈타키 도리덴", p: "크리스마스이브 저녁. 예약 없이는 어렵습니다", s: ["todo", "예약 필요"], a: ["지도", P.toriden] },
+    { when: "12/25 14:40", h: "TAT 후쿠오카점", p: "일반인도 구매 가능. 처음 이용할 때 매장에서 회원 등록", s: ["opt", "당일 등록"], a: ["지도", P.tat] },
+    { when: "12/25 저녁", h: "저녁 식당", p: "아직 정하지 않았습니다", s: ["todo", "미정"], a: ["덴진 지도", place("Tenjin Fukuoka restaurants")] }
+  ];
+
+  var CHECKS = [
+    ["vjw", "Visit Japan Web 등록", "QR 화면 캡처까지"],
+    ["bus", "12/23 공항 → 벳푸 고속버스 예약", "시각 확인 포함"],
+    ["toriden", "12/24 저녁 도리덴 예약", "크리스마스이브"],
+    ["sonic", "12/24 특급 소닉 출발 시각 확인", "벳푸 → 하카타"],
+    ["dinner25", "12/25 저녁 식당 정하기", ""],
+    ["coupon", "지옥순례 할인권 화면 캡처", "공식 사이트의 공통권 할인권"],
+    ["cash", "엔화 현금 챙기기", "지옥 할인 관람권과 트라이얼은 현금"],
+    ["passport", "여권, eSIM", "eSIM은 출발 전 설치"],
+    ["clothes", "겉옷, 접이식 우산", "출발 며칠 전 일정 탭의 날씨로 확인"]
+  ];
+
+  var INFOS = [
+    { head: "가는 편, 12/23 (수)", h: "에어서울 인천 → 후쿠오카", facts: [["출발", "07:25 인천"], ["도착", "08:55 후쿠오카"]] },
+    { head: "오는 편, 12/27 (일)", h: "이스타항공 후쿠오카 → 인천", facts: [["출발", "20:35 후쿠오카"], ["도착", "22:00 인천"]] },
+    { head: "12/23 ~ 12/24, 1박", h: NONO, p: "벳푸역 바로 앞. 체크인 15시부터", a: ["지도", P.nono] },
+    { head: "12/24 ~ 12/27, 3박", h: HYATT, p: "캐널시티 하카타와 연결", a: ["지도", P.hyatt] }
+  ];
+
+  var CITY = {
+    beppu: { name: "벳푸", lat: 33.2846, lon: 131.4914, days: {} },
+    fukuoka: { name: "후쿠오카", lat: 33.5902, lon: 130.4017, days: {} }
+  };
+
+  /* ---------- 도구 ---------- */
+  var $ = function (sel) { return document.querySelector(sel); };
+  var make = function (tag, cls, html) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (html != null) node.innerHTML = html;
+    return node;
+  };
+  var out = function (url, label, cls) {
+    return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + url + '" target="_blank" rel="noopener">' + label + '</a>';
+  };
+  var shortDate = function (iso) { var a = iso.split("-"); return (+a[1]) + "/" + (+a[2]); };
+  var dayStart = function (iso) { return Date.parse(iso + "T00:00:00+09:00"); };
+  var clock = function (t) { var m = /^(\d{1,2}):(\d{2})$/.exec(t); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  var store = {
+    get: function (key, fallback) { try { var v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set: function (key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+  };
+
+  /* 일본 시각 기준의 오늘과 지금 */
+  function japanNow() {
+    var parts = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
+    return { date: parts.year + "-" + parts.month + "-" + parts.day, minute: (+parts.hour % 24) * 60 + (+parts.minute) };
+  }
+  var NOW = japanNow();
+  var todayIndex = -1;
+  DAYS.forEach(function (d, i) { if (d.date === NOW.date) todayIndex = i; });
+  var chosen = todayIndex >= 0 ? todayIndex : 0;
+
+  /* 다음에 할 일 찾기 */
+  function findNext() {
+    if (todayIndex < 0) {
+      if (dayStart(NOW.date) < dayStart(DAYS[0].date)) return { phase: "before", day: 0, item: DAYS[0].items[0] };
+      return { phase: "after" };
+    }
+    var current = null, upcoming = null;
+    DAYS[todayIndex].items.forEach(function (it) {
+      var m = clock(it.t);
+      if (m == null) return;
+      if (m <= NOW.minute) current = it; else if (!upcoming) upcoming = it;
     });
-  })();
+    if (upcoming) return { phase: "today", day: todayIndex, item: upcoming, current: current };
+    if (todayIndex < DAYS.length - 1) return { phase: "tomorrow", day: todayIndex + 1, item: DAYS[todayIndex + 1].items[0], current: current };
+    return { phase: "end", current: current };
+  }
+  var NEXT = findNext();
+
+  /* ---------- 그리기 ---------- */
+  function drawNext() {
+    var html;
+    if (NEXT.phase === "after") {
+      html = '<div class="kicker">여행 종료</div><h2>수고했어요</h2><p>다음 여행에서 또 만나요.</p>';
+    } else if (NEXT.phase === "end") {
+      html = '<div class="kicker">오늘 일정 끝</div><h2>' + (NEXT.current ? NEXT.current.h : "귀국") + '</h2><p>조심히 돌아가세요.</p>';
+    } else {
+      var d = DAYS[NEXT.day], it = NEXT.item, kicker;
+      if (NEXT.phase === "before") kicker = "출발까지 D-" + Math.round((dayStart(d.date) - dayStart(NOW.date)) / 864e5) + ", 첫 일정";
+      else kicker = NEXT.phase === "tomorrow" ? "내일 첫 일정" : "다음 일정";
+      var buttons = (it.links || []).slice(0, 2).map(function (l, i) { return out(l[1], l[0], i ? "btn ghost" : "btn"); }).join("");
+      html = '<div class="kicker">' + kicker + '</div><h2>' + it.h + '</h2><div class="when">' + shortDate(d.date) + ' (' + d.dow + ') ' + it.t + '</div><p>' + it.p + '</p>' +
+        (buttons ? '<div class="actions">' + buttons + '</div>' : '');
+      if (NEXT.phase === "today" && NEXT.current) html += '<p>지금: ' + NEXT.current.t + ' ' + NEXT.current.h + '</p>';
+    }
+    $("#next").innerHTML = html;
+    var label = "";
+    if (NEXT.phase === "before") label = "D-" + Math.round((dayStart(DAYS[0].date) - dayStart(NOW.date)) / 864e5);
+    else if (todayIndex >= 0) label = (todayIndex + 1) + "일차";
+    $("#dday").textContent = label;
+  }
+
+  function skyOf(code) {
+    if (code === 0) return ["☀️", "맑음"];
+    if (code === 1) return ["🌤️", "대체로 맑음"];
+    if (code === 2) return ["⛅", "구름 조금"];
+    if (code === 3) return ["☁️", "흐림"];
+    if (code < 50) return ["🌫️", "안개"];
+    if (code < 60) return ["🌦️", "약한 비"];
+    if (code < 70) return ["🌧️", "비"];
+    if (code < 80) return ["❄️", "눈"];
+    if (code < 83) return ["🌧️", "소나기"];
+    if (code < 90) return ["❄️", "눈"];
+    return ["⛈️", "뇌우"];
+  }
+  function clothes(hi, lo, rain) {
+    var base = hi >= 18 ? "긴팔 한 장, 얇은 겉옷은 가방에" : hi >= 13 ? "긴팔에 얇은 자켓" : hi >= 8 ? "니트나 맨투맨에 가벼운 코트" : "니트에 코트";
+    var cold = lo <= 3 ? " 아침과 밤에는 목도리." : lo <= 7 ? " 밤에는 한 겹 더." : "";
+    var wet = rain >= 60 ? " 우산 필수." : rain >= 30 ? " 접이식 우산." : "";
+    return base + "." + cold + wet;
+  }
+  function weatherOf(d) {
+    var v = CITY[d.city].days[d.date];
+    if (!v) return null;
+    var s = skyOf(v[0]);
+    return { icon: s[0], label: s[1], hi: Math.round(v[1]), lo: Math.round(v[2]), rain: v[3] == null ? null : v[3] };
+  }
+
+  function drawPicker() {
+    var box = $("#picker");
+    box.innerHTML = "";
+    DAYS.forEach(function (d, i) {
+      var w = weatherOf(d);
+      var b = make("button", "pick" + (i === todayIndex ? " is-today" : ""),
+        "<b>" + shortDate(d.date) + "</b><i>" + d.dow + ", " + (i + 1) + "일차</i><span>" + (w ? w.icon + " " + w.hi + "°/" + w.lo + "°" : "") + "</span>");
+      b.type = "button";
+      b.style.setProperty("--c", d.color);
+      b.setAttribute("aria-pressed", i === chosen ? "true" : "false");
+      b.addEventListener("click", function () { chosen = i; drawPlan(); });
+      box.appendChild(b);
+    });
+  }
+
+  function drawDay() {
+    var d = DAYS[chosen], w = weatherOf(d), box = $("#daybox");
+    box.innerHTML = "";
+    var head = "<h2><em>" + (chosen + 1) + "일차</em> " + d.area + "</h2>";
+    if (w) {
+      head += '<div class="sky"><span class="icon">' + w.icon + '</span><span>' + CITY[d.city].name + ' ' + w.label + '</span><b>' + w.hi + '° / ' + w.lo + '°</b>' +
+        (w.rain == null ? '' : '<span class="' + (w.rain >= 50 ? 'wet' : '') + '">☔ ' + w.rain + '%</span>') + '</div>' +
+        '<p class="wear">🧥 ' + clothes(w.hi, w.lo, w.rain || 0) + '<small>열 때마다 최신 예보로 갱신됩니다</small></p>';
+    } else {
+      head += '<p class="wear"><small>날씨는 예보가 나오는 시점(약 2주 전)부터 표시됩니다</small></p>';
+    }
+    box.appendChild(make("div", "dayhead", head));
+
+    var list = make("ul", "route");
+    d.items.forEach(function (it) {
+      var m = clock(it.t);
+      var isNext = NEXT.item === it;
+      var past = chosen === todayIndex && m != null && m <= NOW.minute && !isNext && NEXT.current !== it;
+      var marks = (it.s ? '<span class="state ' + it.s[0] + '">' + it.s[1] + '</span>' : '') +
+        (it.links || []).map(function (l) { return out(l[1], l[0] + " ↗"); }).join("");
+      list.appendChild(make("li", (isNext ? "is-next " : "") + (past ? "is-past" : ""),
+        '<div class="time">' + it.t + '</div><div><h3>' + it.h + '</h3><p>' + it.p + '</p>' + (marks ? '<div class="marks">' + marks + '</div>' : '') + '</div>'));
+    });
+    box.appendChild(list);
+
+    if (d.stay) box.appendChild(make("div", "sleep", "<b>숙소</b><span>" + d.stay + "</span>"));
+    (d.extra || []).forEach(function (x) {
+      var rows = x.rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + (r[2] ? " " + out(r[2], "지도 ↗") : "") + "</dd>"; }).join("");
+      box.appendChild(make("details", "more", "<summary>" + x.title + "</summary><dl>" + rows + "</dl>"));
+    });
+  }
+
+  function drawPlan() {
+    var color = DAYS[chosen].color;
+    document.documentElement.style.setProperty("--day", color);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", color);
+    drawPicker();
+    drawDay();
+  }
+
+  function drawLists() {
+    BOOKINGS.forEach(function (b) {
+      $("#bookings").appendChild(make("li", "",
+        '<div class="head"><span>' + b.when + '</span><span class="state ' + b.s[0] + '">' + b.s[1] + '</span></div><h3>' + b.h + '</h3><p>' + b.p + '</p>' + out(b.a[1], b.a[0], "btn ghost")));
+    });
+    var saved = store.get("trip-todo", {}) || {};
+    CHECKS.forEach(function (c) {
+      var li = make("li", "", '<label><input type="checkbox"><div><b>' + c[1] + '</b>' + (c[2] ? '<span>' + c[2] + '</span>' : '') + '</div></label>');
+      var input = li.querySelector("input");
+      input.checked = !!saved[c[0]];
+      input.addEventListener("change", function () { saved[c[0]] = input.checked; store.set("trip-todo", saved); });
+      $("#ticks").appendChild(li);
+    });
+    INFOS.forEach(function (x) {
+      var facts = x.facts ? '<dl class="facts">' + x.facts.map(function (f) { return "<dt>" + f[0] + "</dt><dd>" + f[1] + "</dd>"; }).join("") + "</dl>" : "";
+      $("#infos").appendChild(make("li", "",
+        '<div class="head"><span>' + x.head + '</span></div><h3>' + x.h + '</h3>' + (x.p ? '<p>' + x.p + '</p>' : '') + facts + (x.a ? out(x.a[1], x.a[0], "btn ghost") : '')));
+    });
+  }
+
+  /* ---------- 메뉴와 밝기 ---------- */
+  function showView(name) {
+    document.querySelectorAll(".view").forEach(function (v) { v.hidden = v.id !== name; });
+    document.querySelectorAll(".menu button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.view === name ? "true" : "false"); });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".menu button").forEach(function (b) {
+    b.addEventListener("click", function () { showView(b.dataset.view); });
+  });
+
+  var root = document.documentElement, modeButton = $("#mode");
+  function applyMode(dark) {
+    if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    modeButton.textContent = dark ? "밝게" : "어둡게";
+  }
+  var savedMode = store.get("trip-mode", null);
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyMode(savedMode == null ? prefersDark : savedMode === "dark");
+  modeButton.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") !== "dark";
+    applyMode(dark);
+    store.set("trip-mode", dark ? "dark" : "light");
+  });
+
+  /* ---------- 날씨: 예보가 있으면 채운다 ---------- */
+  function loadWeather() {
+    if (!window.fetch) return;
+    Object.keys(CITY).forEach(function (key) {
+      var c = CITY[key];
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + c.lat + "&longitude=" + c.lon +
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16";
+      fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.daily || !j.daily.time) return;
+        j.daily.time.forEach(function (iso, i) {
+          var hi = j.daily.temperature_2m_max[i], lo = j.daily.temperature_2m_min[i];
+          if (hi == null || lo == null) return;
+          c.days[iso] = [j.daily.weather_code[i], hi, lo, j.daily.precipitation_probability_max ? j.daily.precipitation_probability_max[i] : null];
+        });
+        drawPlan();
+      }).catch(function () {});
+    });
+  }
+
+  drawNext();
+  drawPlan();
+  drawLists();
+  loadWeather();
+})();
 </script>
 </body>
 </html>
